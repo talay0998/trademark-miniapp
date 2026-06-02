@@ -1,0 +1,234 @@
+<!--pages/detail/detail.wxml - 现代化详情页（使用Vant组件）-->
+<view class="page {{isRTL ? 'rtl' : ''}}">
+
+  <!-- 商标图片轮播 (使用微信原生swiper) -->
+  <view class="swiper-container">
+    <swiper class="image-swipe" indicator-color="rgba(255,255,255,0.35)" indicator-active-color="#ffffff" bindchange="onSwiperChange" indicator-dots="{{images.length > 1}}" circular="true">
+      <swiper-item wx:for="{{images}}" wx:key="index">
+        <van-image
+          src="{{item}}"
+          width="100%"
+          height="750rpx"
+          fit="aspectFill"
+          use-loading-slot
+          use-error-slot
+          bind:click="previewImage"
+          data-index="{{index}}"
+        >
+          <van-loading slot="loading" type="spinner" size="20" />
+          <view slot="error">加载失败</view>
+        </van-image>
+      </swiper-item>
+    </swiper>
+
+    <!-- 轮播页码指示 -->
+    <view class="swiper-counter" wx:if="{{images.length > 1}}">
+      <text>{{currentImageIndex + 1}} / {{images.length}}</text>
+    </view>
+  </view>
+
+  <!-- 核心信息卡片 (浮起效果) -->
+  <view class="info-card">
+    <view class="info-header">
+      <view class="info-title-wrap">
+        <text class="info-title">{{trademark.name}}</text>
+        <van-icon wx:if="{{trademark.status === 'active'}}" name="passed" color="#52c41a" size="32rpx" custom-class="title-verified" />
+      </view>
+      <van-tag type="{{trademark.status === 'active' ? 'success' : 'warning'}}" size="large">
+        {{trademark.statusText}}
+      </van-tag>
+    </view>
+
+    <view class="info-price-row">
+      <view class="price-main">
+        <text class="price-symbol">¥</text>
+        <text class="price-amount">{{trademark.price}}</text>
+      </view>
+      <view class="price-hint">
+        <text>意向价格 · 可议价</text>
+      </view>
+    </view>
+
+    <!-- 特价倒计时 -->
+    <view class="countdown-section">
+      <view class="countdown-header">
+        <van-icon name="clock-o" color="#ff6b6b" size="28rpx" />
+        <text class="countdown-title">限时特价</text>
+      </view>
+      <van-count-down
+        time="{{countdownTime}}"
+        format="DD 天 HH 时 mm 分 ss 秒"
+        auto-start
+        custom-class="countdown-timer"
+      />
+    </view>
+
+    <!-- 元信息网格 -->
+    <view class="meta-grid">
+      <view class="meta-cell">
+        <van-icon name="description" color="#533afd" size="40rpx" custom-class="meta-icon" />
+        <view class="meta-text">
+          <text class="meta-label">注册号</text>
+          <text class="meta-value">{{trademark.regNo}}</text>
+        </view>
+      </view>
+      <view class="meta-cell">
+        <van-icon name="label-o" color="#533afd" size="40rpx" custom-class="meta-icon" />
+        <view class="meta-text">
+          <text class="meta-label">国际分类</text>
+          <text class="meta-value">{{trademark.class}}</text>
+        </view>
+      </view>
+      <view class="meta-cell">
+        <van-icon name="calendar-o" color="#533afd" size="40rpx" custom-class="meta-icon" />
+        <view class="meta-text">
+          <text class="meta-label">注册日期</text>
+          <text class="meta-value">{{trademark.regDate}}</text>
+        </view>
+      </view>
+      <view class="meta-cell">
+        <van-icon name="underway-o" color="#533afd" size="40rpx" custom-class="meta-icon" />
+        <view class="meta-text">
+          <text class="meta-label">有效期至</text>
+          <text class="meta-value">{{trademark.expireDate}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 优惠券 -->
+  <view class="section-card" wx:if="{{coupons.length > 0}}">
+    <view class="section-header">
+      <van-icon name="coupon-o" color="#533afd" size="32rpx" custom-class="section-icon" />
+      <text class="section-title">优惠券</text>
+    </view>
+    <view class="coupon-list">
+      <view class="coupon-item" wx:for="{{coupons}}" wx:key="id">
+        <view class="coupon-left" style="background: {{item.color}}">
+          <text class="coupon-discount">{{item.discount}}</text>
+        </view>
+        <view class="coupon-right">
+          <text class="coupon-name">{{item.name}}</text>
+          <text class="coupon-condition">{{item.condition}}</text>
+        </view>
+        <van-button size="small" type="primary" plain custom-class="coupon-btn">领取</van-button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 商标说明 -->
+  <view class="section-card" wx:if="{{trademark.description}}">
+    <view class="section-header">
+      <van-icon name="edit" color="#533afd" size="32rpx" custom-class="section-icon" />
+      <text class="section-title">商标说明</text>
+    </view>
+    <view class="section-body">
+      <text class="desc-text">{{trademark.description}}</text>
+    </view>
+  </view>
+
+  <!-- 核定使用商品/服务 -->
+  <view class="section-card" wx:if="{{trademark.services && trademark.services.length > 0}}">
+    <view class="section-header">
+      <van-icon name="apps-o" color="#533afd" size="32rpx" custom-class="section-icon" />
+      <text class="section-title">核定使用商品/服务</text>
+      <van-tag type="primary" size="medium">{{trademark.services.length}}项</van-tag>
+    </view>
+    <view class="service-list">
+      <view class="service-item" wx:for="{{trademark.services}}" wx:key="index">
+        <text class="service-index">{{index + 1}}</text>
+        <text class="service-name">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 联系人信息卡片 -->
+  <view class="section-card contact-card">
+    <view class="section-header">
+      <van-icon name="user-o" color="#533afd" size="32rpx" custom-class="section-icon" />
+      <text class="section-title">联系人信息</text>
+    </view>
+    <view class="contact-inner">
+      <view class="contact-avatar-wrap">
+        <van-image
+          src="{{contact.avatar || '/images/default-avatar.png'}}"
+          width="96rpx"
+          height="96rpx"
+          round
+          fit="cover"
+          use-loading-slot
+        >
+          <van-loading slot="loading" type="spinner" size="16" />
+        </van-image>
+        <view class="avatar-online"></view>
+      </view>
+      <view class="contact-detail">
+        <text class="contact-name">{{contact.name || '匿名用户'}}</text>
+        <text class="contact-bio">{{contact.bio || '查看联系方式了解更多信息'}}</text>
+      </view>
+    </view>
+    <view class="contact-actions">
+      <van-button icon="phone-o" type="primary" size="small" custom-class="action-btn" bind:click="callContact">拨打电话</van-button>
+      <van-button icon="chat-o" type="default" size="small" custom-class="action-btn" bind:click="copyWechat">复制微信</van-button>
+    </view>
+  </view>
+
+  <!-- 底部占位 -->
+  <view class="bottom-placeholder"></view>
+
+  <!-- 底部操作栏 (毛玻璃效果) -->
+  <view class="bottom-bar">
+    <view class="bottom-left">
+      <view class="bottom-action-btn {{isFavorite ? 'action-active' : ''}}" bindtap="toggleFavorite">
+        <van-icon name="{{isFavorite ? 'star' : 'star-o'}}" color="{{isFavorite ? '#ff6b6b' : '#8a8f98'}}" size="40rpx" />
+        <text class="action-text">收藏</text>
+      </view>
+      <button class="bottom-action-btn share-btn" open-type="share">
+        <van-icon name="share" color="#8a8f98" size="40rpx" />
+        <text class="action-text">分享</text>
+      </button>
+    </view>
+    <view class="bottom-right">
+      <van-button type="primary" size="large" round custom-class="contact-full-btn" bind:click="showContactModal">
+        联系对方
+      </van-button>
+    </view>
+  </view>
+
+</view>
+
+<!-- 联系信息弹窗 (使用Vant Popup组件) -->
+<van-popup
+  show="{{ showContact }}"
+  position="bottom"
+  round
+  custom-style="height: 60%;"
+  bind:close="hideContactModal"
+>
+  <view class="contact-sheet">
+    <view class="sheet-header">
+      <text class="sheet-title">联系人信息</text>
+      <van-icon name="cross" size="40rpx" color="#8a8f98" bind:click="hideContactModal" />
+    </view>
+    <view class="sheet-body">
+      <view class="sheet-avatar-wrap">
+        <van-image
+          src="{{contact.avatar || '/images/default-avatar.png'}}"
+          width="160rpx"
+          height="160rpx"
+          round
+          fit="cover"
+        />
+      </view>
+      <text class="sheet-contact-name">{{contact.name || '匿名用户'}}</text>
+
+      <van-cell-group>
+        <van-cell wx:if="{{contact.phone}}" title="电话" value="{{contact.phone}}" icon="phone-o" is-link bind:click="callContact" />
+        <van-cell wx:if="{{contact.wechat}}" title="微信" value="{{contact.wechat}}" icon="chat-o" is-link bind:click="copyWechat" />
+      </van-cell-group>
+    </view>
+  </view>
+</van-popup>
+
+<!-- Toast组件 -->
+<van-toast id="van-toast" />

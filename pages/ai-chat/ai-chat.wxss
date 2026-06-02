@@ -1,0 +1,174 @@
+/* pages/ai-chat/ai-chat.wxss */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #f5f6f7;
+}
+
+/* RTL全局支持 */
+.page.rtl {
+  direction: rtl;
+  text-align: right;
+}
+
+/* 消息列表 */
+.message-list {
+  flex: 1;
+  padding: 24rpx;
+  padding-bottom: 200rpx;
+}
+
+.message-item {
+  margin-bottom: 24rpx;
+}
+
+.message-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 16rpx;
+}
+
+/* RTL模式下消息内容 */
+.page.rtl .message-content {
+  direction: rtl;
+}
+
+/* 头像 */
+.avatar {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ai-avatar {
+  background: #e8f4fd;
+}
+
+.user-avatar {
+  background: #4A90E2;
+}
+
+/* 气泡 */
+.bubble {
+  max-width: 70%;
+  padding: 20rpx 24rpx;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.ai-bubble {
+  background: #ffffff;
+  color: #333;
+  border-top-left-radius: 4rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+.user-bubble {
+  background: #4A90E2;
+  color: #ffffff;
+  border-top-right-radius: 4rpx;
+}
+
+/* RTL模式下气泡圆角 */
+.page.rtl .ai-bubble {
+  border-top-left-radius: 16rpx;
+  border-top-right-radius: 4rpx;
+}
+
+.page.rtl .user-bubble {
+  border-top-right-radius: 16rpx;
+  border-top-left-radius: 4rpx;
+}
+
+/* 用户消息右对齐 */
+.message-item.user .message-content {
+  flex-direction: row-reverse;
+}
+
+/* RTL模式下用户消息 */
+.page.rtl .message-item.user .message-content {
+  flex-direction: row;
+}
+
+/* 加载提示 */
+.loading-tip {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 24rpx;
+  color: #8a8f98;
+  font-size: 24rpx;
+}
+
+/* 快捷问题 */
+.quick-questions {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  text-align: center;
+}
+
+.quick-title {
+  font-size: 28rpx;
+  color: #8a8f98;
+  margin-bottom: 24rpx;
+  display: block;
+}
+
+.question-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  justify-content: center;
+}
+
+.question-item {
+  padding: 16rpx 24rpx;
+  background: #ffffff;
+  border-radius: 24rpx;
+  font-size: 26rpx;
+  color: #4A90E2;
+  border: 1rpx solid #e8f4fd;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+.question-item:active {
+  background: #f5f6f7;
+}
+
+/* 输入区域 */
+.input-area {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 16rpx 24rpx;
+  background: #ffffff;
+  border-top: 1rpx solid #f0f2f5;
+  padding-bottom: calc(16rpx + env(safe-area-inset-bottom));
+}
+
+/* RTL模式下输入区域 */
+.page.rtl .input-area {
+  direction: rtl;
+}
+
+.input-area .van-field {
+  flex: 1;
+  background: #f5f6f7;
+  border-radius: 32rpx;
+  padding: 8rpx 24rpx !important;
+}

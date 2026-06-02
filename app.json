@@ -1,0 +1,79 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/detail/detail",
+    "pages/publish/publish",
+    "pages/search/search",
+    "pages/profile/profile",
+    "pages/my-posts/my-posts",
+    "pages/favorites/favorites",
+    "pages/history/history",
+    "pages/transaction/transaction",
+    "pages/ai-chat/ai-chat"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#4A90E2",
+    "navigationBarTitleText": "商标交易平台",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F8FAFC",
+    "backgroundTextStyle": "dark",
+    "enablePullDownRefresh": true
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#94A3B8",
+    "selectedColor": "#4A90E2",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/tab-home.png",
+        "selectedIconPath": "images/tab-home-active.png"
+      },
+      {
+        "pagePath": "pages/search/search",
+        "text": "搜索",
+        "iconPath": "images/tab-search.png",
+        "selectedIconPath": "images/tab-search-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "images/tab-profile.png",
+        "selectedIconPath": "images/tab-profile-active.png"
+      }
+    ]
+  },
+  "usingComponents": {
+    "van-button": "/miniprogram_npm/@vant/weapp/dist/button/index",
+    "van-card": "/miniprogram_npm/@vant/weapp/dist/card/index",
+    "van-image": "/miniprogram_npm/@vant/weapp/dist/image/index",
+    "van-icon": "/miniprogram_npm/@vant/weapp/dist/icon/index",
+    "van-tag": "/miniprogram_npm/@vant/weapp/dist/tag/index",
+    "van-search": "/miniprogram_npm/@vant/weapp/dist/search/index",
+    "van-grid": "/miniprogram_npm/@vant/weapp/dist/grid/index",
+    "van-grid-item": "/miniprogram_npm/@vant/weapp/dist/grid-item/index",
+    "van-notice-bar": "/miniprogram_npm/@vant/weapp/dist/notice-bar/index",
+    "van-count-down": "/miniprogram_npm/@vant/weapp/dist/count-down/index",
+    "van-divider": "/miniprogram_npm/@vant/weapp/dist/divider/index",
+    "van-empty": "/miniprogram_npm/@vant/weapp/dist/empty/index",
+    "van-loading": "/miniprogram_npm/@vant/weapp/dist/loading/index",
+    "van-popup": "/miniprogram_npm/@vant/weapp/dist/popup/index",
+    "van-cell": "/miniprogram_npm/@vant/weapp/dist/cell/index",
+    "van-cell-group": "/miniprogram_npm/@vant/weapp/dist/cell-group/index",
+    "van-field": "/miniprogram_npm/@vant/weapp/dist/field/index",
+    "van-toast": "/miniprogram_npm/@vant/weapp/dist/toast/index",
+    "van-dialog": "/miniprogram_npm/@vant/weapp/dist/dialog/index",
+    "van-action-sheet": "/miniprogram_npm/@vant/weapp/dist/action-sheet/index",
+    "van-rate": "/miniprogram_npm/@vant/weapp/dist/rate/index",
+    "van-stepper": "/miniprogram_npm/@vant/weapp/dist/stepper/index",
+    "van-switch": "/miniprogram_npm/@vant/weapp/dist/switch/index",
+    "van-tab": "/miniprogram_npm/@vant/weapp/dist/tab/index",
+    "van-tabs": "/miniprogram_npm/@vant/weapp/dist/tabs/index",
+    "van-nav-bar": "/miniprogram_npm/@vant/weapp/dist/nav-bar/index"
+  },
+  "sitemapLocation": "sitemap.json",
+  "__usePrivacyCheck__": true
+}

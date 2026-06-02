@@ -1,0 +1,211 @@
+<!--pages/my-posts/my-posts.wxml - 我的发布页面（使用Vant组件）-->
+<view class="page {{isRTL ? 'rtl' : ''}}">
+  <!-- 选项卡 (使用Vant Tabs组件) -->
+  <view class="tab-bar">
+    <van-tabs 
+      active="{{ currentTab }}" 
+      bind:change="switchTab"
+      color="#4A90E2"
+      title-active-color="#4A90E2"
+      title-inactive-color="#6B7280"
+      animated
+      sticky
+    >
+      <van-tab name="published" title="{{i18n.published}}">
+        <!-- 已发布列表 -->
+        <view class="trademark-list">
+          <view class="trademark-card" wx:for="{{trademarks}}" wx:key="id">
+            <view class="card-image-wrap">
+              <van-image
+                src="{{item.image}}"
+                width="100%"
+                height="320rpx"
+                fit="contain"
+                use-loading-slot
+                use-error-slot
+              >
+                <van-loading slot="loading" type="spinner" size="16" />
+                <view slot="error" class="image-error">暂无图片</view>
+              </van-image>
+              <van-tag
+                type="success"
+                custom-class="card-badge"
+                size="medium"
+              >
+                {{item.statusText}}
+              </van-tag>
+            </view>
+            
+            <view class="card-info">
+              <view class="card-title">{{item.name}}</view>
+              <view class="card-regno">{{i18n.regNo}}：{{item.regNo}}</view>
+              <view class="card-bottom">
+                <view class="card-price">¥{{item.price}}</view>
+                <view class="card-actions">
+                  <van-button 
+                    size="small" 
+                    type="primary"
+                    plain
+                    custom-class="action-btn"
+                    catchtap="editPost" 
+                    data-id="{{item.id}}"
+                  >
+                    {{i18n.edit}}
+                  </van-button>
+                  <van-button 
+                    size="small" 
+                    type="danger"
+                    plain
+                    custom-class="action-btn"
+                    catchtap="deletePost" 
+                    data-id="{{item.id}}"
+                  >
+                    {{i18n.delete}}
+                  </van-button>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </van-tab>
+      
+      <van-tab name="pending" title="{{i18n.pending}}">
+        <!-- 审核中列表 -->
+        <view class="trademark-list">
+          <view class="trademark-card" wx:for="{{trademarks}}" wx:key="id">
+            <view class="card-image-wrap">
+              <van-image
+                src="{{item.image}}"
+                width="100%"
+                height="320rpx"
+                fit="contain"
+                use-loading-slot
+                use-error-slot
+              >
+                <van-loading slot="loading" type="spinner" size="16" />
+                <view slot="error" class="image-error">暂无图片</view>
+              </van-image>
+              <van-tag
+                type="warning"
+                custom-class="card-badge"
+                size="medium"
+              >
+                {{item.statusText}}
+              </van-tag>
+            </view>
+            
+            <view class="card-info">
+              <view class="card-title">{{item.name}}</view>
+              <view class="card-regno">{{i18n.regNo}}：{{item.regNo}}</view>
+              <view class="card-bottom">
+                <view class="card-price">¥{{item.price}}</view>
+                <view class="card-actions">
+                  <van-button 
+                    size="small" 
+                    type="primary"
+                    plain
+                    custom-class="action-btn"
+                    catchtap="editPost" 
+                    data-id="{{item.id}}"
+                  >
+                    {{i18n.edit}}
+                  </van-button>
+                  <van-button 
+                    size="small" 
+                    type="danger"
+                    plain
+                    custom-class="action-btn"
+                    catchtap="deletePost" 
+                    data-id="{{item.id}}"
+                  >
+                    {{i18n.delete}}
+                  </van-button>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </van-tab>
+      
+      <van-tab name="rejected" title="{{i18n.rejected}}">
+        <!-- 已拒绝列表 -->
+        <view class="trademark-list">
+          <view class="trademark-card" wx:for="{{trademarks}}" wx:key="id">
+            <view class="card-image-wrap">
+              <van-image
+                src="{{item.image}}"
+                width="100%"
+                height="320rpx"
+                fit="contain"
+                use-loading-slot
+                use-error-slot
+              >
+                <van-loading slot="loading" type="spinner" size="16" />
+                <view slot="error" class="image-error">暂无图片</view>
+              </van-image>
+              <van-tag
+                type="danger"
+                custom-class="card-badge"
+                size="medium"
+              >
+                {{item.statusText}}
+              </van-tag>
+            </view>
+            
+            <view class="card-info">
+              <view class="card-title">{{item.name}}</view>
+              <view class="card-regno">{{i18n.regNo}}：{{item.regNo}}</view>
+              <view class="card-bottom">
+                <view class="card-price">¥{{item.price}}</view>
+                <view class="card-actions">
+                  <van-button 
+                    size="small" 
+                    type="primary"
+                    plain
+                    custom-class="action-btn"
+                    catchtap="editPost" 
+                    data-id="{{item.id}}"
+                  >
+                    {{i18n.edit}}
+                  </van-button>
+                  <van-button 
+                    size="small" 
+                    type="danger"
+                    plain
+                    custom-class="action-btn"
+                    catchtap="deletePost" 
+                    data-id="{{item.id}}"
+                  >
+                    {{i18n.delete}}
+                  </van-button>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </van-tab>
+    </van-tabs>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading-wrap" wx:if="{{loading}}">
+    <van-loading type="spinner" size="20px" color="#4A90E2" />
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 空状态 (使用Vant Empty组件) -->
+  <view class="empty-wrap" wx:if="{{trademarks.length === 0 && !loading}}">
+    <van-empty description="{{i18n.noData}}" />
+    <van-button 
+      type="primary" 
+      round
+      custom-class="empty-btn"
+      bindtap="goPublish"
+    >
+      {{i18n.goPublish}}
+    </van-button>
+  </view>
+</view>
+
+<!-- Toast组件 -->
+<van-toast id="van-toast" />

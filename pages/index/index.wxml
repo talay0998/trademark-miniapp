@@ -1,0 +1,218 @@
+<!--pages/index/index.wxml - 现代化首页（使用Vant组件）-->
+<view class="page {{isRTL ? 'rtl' : ''}}">
+
+  <!-- 顶部英雄区 (Hero Section) -->
+  <view class="hero-section">
+    <view class="hero-bg"></view>
+    
+    <!-- 语言切换按钮 -->
+    <view class="language-switch-btn" bindtap="showLanguageSwitch">
+      <van-button size="small" plain hairline custom-class="lang-btn">
+        {{currentLanguageName === '中文' ? 'ئۇ/中' : '中/ئۇ'}}
+      </van-button>
+    </view>
+    
+    <view class="hero-content">
+      <text class="hero-title">{{i18n.title}}</text>
+      <text class="hero-subtitle">{{i18n.subtitle}}</text>
+    </view>
+
+    <!-- 搜索栏 (使用Vant Search组件) -->
+    <view class="search-card">
+      <van-search
+        value="{{ searchKey }}"
+        placeholder="{{i18n.searchPlaceholder}}"
+        use-action-slot
+        bind:change="onSearchInput"
+        bind:search="onSearch"
+        bind:clear="clearSearch"
+        custom-class="search-vant"
+        field-class="search-field"
+      >
+        <view slot="action" bind:tap="onSearch">{{i18n.search}}</view>
+      </van-search>
+    </view>
+  </view>
+
+  <!-- 轮播图 (使用微信原生swiper) -->
+  <view class="banner-section">
+    <swiper class="banner-swipe" autoplay="true" interval="3000" circular="true" indicator-dots="true" indicator-color="rgba(255,255,255,0.5)" indicator-active-color="#ffffff">
+      <swiper-item wx:for="{{banners}}" wx:key="id">
+        <view class="banner-item" bindtap="onBannerTap" data-id="{{item.id}}">
+          <van-image
+            src="{{item.image}}"
+            width="100%"
+            height="320rpx"
+            fit="cover"
+            use-loading-slot
+            use-error-slot
+          >
+            <van-loading slot="loading" type="spinner" size="20" />
+            <view slot="error">{{i18n.noData}}</view>
+          </van-image>
+          <view class="banner-overlay">
+            <text class="banner-title">{{isRTL ? (item.id === 1 ? 'كۆپ مىقداردىكى ئېسىل تاۋار ماركىسى' : item.id === 2 ? 'كەسپىي يۆتكەش مۇلازىمىتى' : 'ئاشكارا باھا') : item.title}}</text>
+            <text class="banner-subtitle">{{isRTL ? (item.id === 1 ? 'دەرھال سېتىۋېلىڭ' : item.id === 2 ? 'بىخەتەر ۋە ئىشەنچلىك' : 'باھا ئاشكارا') : item.subtitle}}</text>
+          </view>
+        </view>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <!-- 宫格导航 (水平滚动模式) -->
+  <scroll-view class="grid-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+    <view class="grid-inner">
+      <view class="grid-item"
+            wx:for="{{ gridNav }}"
+            wx:key="id"
+            data-id="{{ item.id }}"
+            bindtap="onGridNav"
+            hover-class="grid-item-hover">
+        <view class="grid-icon" style="background: {{item.color}}">
+          <van-icon name="{{item.icon}}" size="44rpx" color="#ffffff" />
+        </view>
+        <text class="grid-text">{{item.text}}</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 公告栏 (使用Vant NoticeBar组件) -->
+  <view class="notice-section">
+    <van-notice-bar
+      left-icon="volume-o"
+      text="{{isRTL ? 'سۇپا ۋەدە قىلىدۇ: بارلىق تاۋار ماركىلىرى ئاشكارا باھا، يوشۇرۇن ھەق يوق، كەسپىي يۆتكەش مۇلازىمىتى، بىخەتەر ۋە ئىشەنچلىك!' : '平台承诺：所有商标明码标价，无隐藏费用，专业过户服务，安全可靠！'}}"
+      background="#fff9e6"
+      color="#ff9800"
+    />
+  </view>
+
+  <!-- 分类选择按钮 -->
+  <view class="category-select-bar">
+    <view class="category-btn" bindtap="showCategorySelector">
+      <van-icon name="apps-o" size="32rpx" color="#4A90E2" />
+      <text class="category-btn-text">{{i18n.categoryBrowse}}</text>
+      <van-icon name="arrow-down" size="24rpx" color="#94A3B8" />
+    </view>
+  </view>
+
+  <!-- 排序和操作栏 -->
+  <view class="toolbar">
+    <view class="toolbar-left">
+      <text class="result-count">{{i18n.totalCount.replace('{count}', total)}}</text>
+    </view>
+    <view class="toolbar-right">
+      <van-tag
+        wx:for="{{[{type:'time',text:i18n.sortNewest},{type:'price-asc',text:i18n.sortPriceAsc},{type:'price-desc',text:i18n.sortPriceDesc}]}}"
+        wx:key="type"
+        type="{{sortBy === item.type ? 'primary' : 'default'}}"
+        size="medium"
+        custom-class="sort-tag"
+        data-sort="{{item.type}}"
+        bind:click="onSort"
+      >
+        {{item.text}}
+      </van-tag>
+    </view>
+  </view>
+
+  <!-- 商标卡片网格列表 -->
+  <view class="trademark-grid">
+    <view class="trademark-item"
+          wx:for="{{trademarks}}" wx:key="id"
+          bindtap="goDetail" data-id="{{item.id}}"
+          hover-class="item-hover">
+
+      <!-- 卡片图片区 -->
+      <view class="item-image-wrap">
+        <van-image
+          src="{{item.image}}"
+          width="100%"
+          height="280rpx"
+          fit="contain"
+          use-loading-slot
+          use-error-slot
+        >
+          <van-loading slot="loading" type="spinner" size="16" />
+          <view slot="error" class="image-error">{{i18n.noData}}</view>
+        </van-image>
+        <van-tag
+          type="{{item.status === 'active' ? 'success' : 'warning'}}"
+          custom-class="item-status-tag"
+          size="small"
+        >
+          {{item.status === 'active' ? i18n.statusActive : i18n.statusPending}}
+        </van-tag>
+      </view>
+
+      <!-- 卡片信息区 -->
+      <view class="item-info">
+        <text class="item-title">{{item.name}}</text>
+        <view class="item-meta">
+          <text class="item-class">{{item.class}}</text>
+          <text class="item-price">¥{{item.price}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载状态 (使用Vant Loading组件) -->
+  <view class="loading-wrap" wx:if="{{loading}}">
+    <van-loading type="spinner" size="20px" color="#4A90E2" />
+    <text class="loading-text">{{i18n.loading}}</text>
+  </view>
+
+  <!-- 没有更多 -->
+  <view class="no-more" wx:if="{{!hasMore && trademarks.length > 0}}">
+    <van-divider contentPosition="center" custom-class="no-more-divider">{{i18n.noMore}}</van-divider>
+  </view>
+
+  <!-- 空状态 (使用Vant Empty组件) -->
+  <view class="empty-state" wx:if="{{trademarks.length === 0 && !loading}}">
+    <van-empty description="{{i18n.noData}}" />
+  </view>
+
+  <!-- 发布悬浮按钮 (GUI强化) -->
+  <view class="fab-container" bindtap="goPublish" hover-class="fab-hover">
+    <van-button
+      type="primary"
+      round
+      icon="plus"
+      custom-class="fab-btn"
+    >
+      {{i18n.publishTrademark}}
+    </van-button>
+  </view>
+
+</view>
+
+<!-- 分类选择弹窗 -->
+<van-popup
+  show="{{ showCategoryPopup }}"
+  position="bottom"
+  round
+  custom-style="height: 70%;"
+  bind:close="hideCategorySelector"
+>
+  <view class="category-popup">
+    <view class="popup-header">
+      <text class="popup-title">{{i18n.categoryBrowse}}</text>
+      <van-icon name="cross" size="40rpx" color="#94A3B8" bind:click="hideCategorySelector" />
+    </view>
+    <view class="category-grid">
+      <view class="category-grid-item"
+            wx:for="{{allCategories}}"
+            wx:key="id"
+            data-id="{{item.id}}"
+            bindtap="onCategorySelect"
+            hover-class="category-item-hover">
+        <view class="category-grid-icon">
+          <van-icon name="{{item.icon}}" size="48rpx" color="#4A90E2" />
+        </view>
+        <text class="category-grid-text">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+</van-popup>
+
+<!-- Toast组件 -->
+<van-toast id="van-toast" />

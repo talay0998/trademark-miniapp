@@ -1,0 +1,239 @@
+/* pages/transaction/transaction.wxss */
+
+.page {
+  background: #f5f6f7;
+  min-height: 100vh;
+  padding-bottom: 120rpx;
+}
+
+/* RTL全局支持 */
+.page.rtl {
+  direction: rtl;
+  text-align: right;
+}
+
+/* 交易卡片 */
+.transaction-card {
+  margin: 24rpx;
+  background: #ffffff;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 8rpx rgba(50, 50, 93, 0.06);
+}
+
+.card-header {
+  padding: 24rpx;
+  border-bottom: 1rpx solid #f0f2f5;
+}
+
+.card-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1a1a2e;
+}
+
+.trademark-info {
+  display: flex;
+  padding: 24rpx;
+  gap: 24rpx;
+}
+
+/* RTL模式下商标信息 */
+.page.rtl .trademark-info {
+  direction: rtl;
+}
+
+.info-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.trademark-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1a1a2e;
+}
+
+.trademark-reg {
+  font-size: 24rpx;
+  color: #8a8f98;
+}
+
+.trademark-price {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #ef4444;
+  margin-top: 8rpx;
+}
+
+/* 状态卡片 */
+.status-card {
+  margin: 24rpx;
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  box-shadow: 0 2rpx 8rpx rgba(50, 50, 93, 0.06);
+}
+
+.status-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32rpx;
+}
+
+/* RTL模式下状态头部 */
+.page.rtl .status-header {
+  direction: rtl;
+}
+
+.status-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1a1a2e;
+}
+
+/* 状态步骤 */
+.status-steps {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 0 16rpx;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.step-icon {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background: #f5f6f7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12rpx;
+}
+
+.step.active .step-icon {
+  background: #e8f4fd;
+  color: #4A90E2;
+}
+
+.step-text {
+  font-size: 22rpx;
+  color: #8a8f98;
+  text-align: center;
+}
+
+.step.active .step-text {
+  color: #4A90E2;
+  font-weight: 500;
+}
+
+.step-time {
+  font-size: 20rpx;
+  color: #c5c9d2;
+  margin-top: 4rpx;
+}
+
+.step-line {
+  flex: 1;
+  height: 4rpx;
+  background: #f0f2f5;
+  margin-top: 28rpx;
+}
+
+.step-line.active {
+  background: #4A90E2;
+}
+
+/* 双方信息 */
+.parties-card {
+  margin: 24rpx;
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  box-shadow: 0 2rpx 8rpx rgba(50, 50, 93, 0.06);
+}
+
+.party-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #f0f2f5;
+}
+
+.party-item:last-child {
+  border-bottom: none;
+}
+
+/* RTL模式下双方信息 */
+.page.rtl .party-item {
+  direction: rtl;
+}
+
+.party-label {
+  font-size: 26rpx;
+  color: #8a8f98;
+}
+
+.party-info {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.party-name {
+  font-size: 28rpx;
+  color: #1a1a2e;
+}
+
+/* 操作按钮 */
+.action-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 24rpx;
+  background: #ffffff;
+  box-shadow: 0 -2rpx 8rpx rgba(0, 0, 0, 0.05);
+  display: flex;
+  gap: 16rpx;
+}
+
+/* AI助手 */
+.ai-assistant {
+  position: fixed;
+  right: 32rpx;
+  bottom: 180rpx;
+  width: 100rpx;
+  height: 100rpx;
+  background: #ffffff;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 16rpx rgba(74, 144, 226, 0.3);
+  z-index: 100;
+}
+
+/* RTL模式下AI助手位置 */
+.page.rtl .ai-assistant {
+  right: auto;
+  left: 32rpx;
+}
+
+.ai-text {
+  font-size: 20rpx;
+  color: #4A90E2;
+  margin-top: 4rpx;
+}

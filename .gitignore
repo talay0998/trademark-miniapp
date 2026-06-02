@@ -1,0 +1,41 @@
+# 忽略构建产物
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+
+# 忽略IDE配置
+.idea/
+.vscode/
+*.iml
+
+# 忽略系统文件
+.DS_Store
+Thumbs.db
+
+# 忽略敏感文件
+*.env
+*.env.local
+*.env.*.local
+*.keystore
+*.jks
+*.p12
+*.pem
+
+# 忽略依赖目录
+node_modules/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# 忽略日志
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 忽略临时文件
+*.tmp
+*.temp
+.cache/

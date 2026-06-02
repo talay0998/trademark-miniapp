@@ -1,0 +1,73 @@
+<view class="page {{isRTL ? 'rtl' : ''}}">
+  <!-- 聊天消息列表 -->
+  <scroll-view 
+    class="message-list" 
+    scroll-y 
+    scroll-into-view="{{scrollToView}}"
+    scroll-with-animation
+  >
+    <view class="message-item {{item.role}}" 
+          wx:for="{{messages}}" 
+          wx:key="id"
+          id="msg-{{index}}">
+      
+      <!-- AI消息 -->
+      <view class="message-content" wx:if="{{item.role === 'assistant'}}">
+        <view class="avatar ai-avatar">
+          <van-icon name="robot" size="40rpx" color="#4A90E2" />
+        </view>
+        <view class="bubble ai-bubble">
+          <text>{{item.content}}</text>
+        </view>
+      </view>
+      
+      <!-- 用户消息 -->
+      <view class="message-content" wx:else>
+        <view class="bubble user-bubble">
+          <text>{{item.content}}</text>
+        </view>
+        <view class="avatar user-avatar">
+          <van-icon name="user-o" size="40rpx" color="#ffffff" />
+        </view>
+      </view>
+    </view>
+    
+    <!-- 加载中提示 -->
+    <view class="loading-tip" wx:if="{{aiTyping}}">
+      <van-loading type="spinner" size="16" color="#4A90E2" />
+      <text>AI正在思考...</text>
+    </view>
+  </scroll-view>
+  
+  <!-- 快捷问题 -->
+  <view class="quick-questions" wx:if="{{messages.length === 0}}">
+    <text class="quick-title">{{i18n.quickQuestions}}</text>
+    <view class="question-list">
+      <view class="question-item" 
+            wx:for="{{quickQuestions}}" 
+            wx:key="index"
+            bindtap="sendQuickQuestion"
+            data-question="{{item}}">
+        {{item}}
+      </view>
+    </view>
+  </view>
+  
+  <!-- 输入区域 -->
+  <view class="input-area">
+    <van-field
+      value="{{inputMessage}}"
+      placeholder="{{i18n.inputPlaceholder}}"
+      border="{{false}}"
+      bind:change="onInputChange"
+      bind:confirm="sendMessage"
+      confirm-type="send"
+    />
+    <van-button type="primary" size="small" bind:click="sendMessage" disabled="{{!inputMessage || aiTyping}}">
+      {{i18n.send}}
+    </van-button>
+  </view>
+</view>
+
+<!-- Toast组件 -->
+<van-toast id="van-toast" />

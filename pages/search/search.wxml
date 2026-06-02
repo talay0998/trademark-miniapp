@@ -1,0 +1,136 @@
+<!--pages/search/search.wxml - 现代化搜索页（使用Vant组件）-->
+<view class="page {{isRTL ? 'rtl' : ''}}">
+
+  <!-- 搜索头部 (使用Vant Search组件) -->
+  <view class="search-header">
+    <van-search
+      value="{{ keyword }}"
+      placeholder="搜索商标名称、注册号、分类..."
+      use-action-slot
+      focus="{{true}}"
+      bind:change="onInput"
+      bind:search="onSearch"
+      bind:clear="clearKeyword"
+      custom-class="search-vant"
+    >
+      <view slot="action" bind:tap="onSearch">搜索</view>
+    </van-search>
+  </view>
+
+  <!-- 搜索历史 -->
+  <view class="section" wx:if="{{!keyword && history.length > 0}}">
+    <view class="section-header">
+      <view class="section-title-wrap">
+        <van-icon name="clock-o" color="#8a8f98" size="28rpx" custom-class="section-icon" />
+        <text class="section-title">搜索历史</text>
+      </view>
+      <view class="section-action" bindtap="clearHistory">
+        <van-icon name="delete-o" color="#8a8f98" size="28rpx" />
+        <text>清空</text>
+      </view>
+    </view>
+    <view class="tag-list">
+      <van-tag
+        wx:for="{{history}}"
+        wx:key="*this"
+        type="default"
+        size="large"
+        plain
+        custom-class="history-tag"
+        data-keyword="{{item}}"
+        bind:click="onHistoryTap"
+      >
+        {{item}}
+      </van-tag>
+    </view>
+  </view>
+
+  <!-- 热门搜索 -->
+  <view class="section" wx:if="{{!keyword}}">
+    <view class="section-header">
+      <view class="section-title-wrap">
+        <van-icon name="fire-o" color="#ff6b6b" size="28rpx" custom-class="section-icon" />
+        <text class="section-title">热门搜索</text>
+      </view>
+    </view>
+    <view class="tag-list">
+      <van-tag
+        wx:for="{{hotKeywords}}"
+        wx:key="*this"
+        type="{{index < 3 ? 'primary' : 'default'}}"
+        size="large"
+        custom-class="hot-tag"
+        data-keyword="{{item}}"
+        bind:click="onHistoryTap"
+      >
+        <text wx:if="{{index < 3}}" class="hot-rank">{{index + 1}}</text>
+        {{item}}
+      </van-tag>
+    </view>
+  </view>
+
+  <!-- 推荐分类 -->
+  <view class="section" wx:if="{{!keyword}}">
+    <view class="section-header">
+      <view class="section-title-wrap">
+        <van-icon name="apps-o" color="#533afd" size="28rpx" custom-class="section-icon" />
+        <text class="section-title">推荐分类</text>
+      </view>
+    </view>
+    <view class="category-grid">
+      <view class="category-item" wx:for="{{recommendCategories}}" wx:key="id" bindtap="onCategoryTap" data-id="{{item.id}}">
+        <view class="category-icon" style="background: {{item.color}}">
+          <van-icon name="{{item.icon}}" color="#ffffff" size="40rpx" />
+        </view>
+        <text class="category-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 搜索结果 -->
+  <view class="result-section" wx:if="{{keyword && results.length > 0}}">
+    <view class="result-header">
+      <text class="result-count">找到 <text class="count-num">{{total}}</text> 个相关商标</text>
+      <van-divider />
+    </view>
+
+    <view class="trademark-grid">
+      <view class="trademark-item" wx:for="{{results}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+        <view class="item-image-wrap">
+          <van-image
+            src="{{item.image}}"
+            width="100%"
+            height="280rpx"
+            fit="contain"
+            use-loading-slot
+            use-error-slot
+          >
+            <van-loading slot="loading" type="spinner" size="16" />
+            <view slot="error" class="image-error">暂无图片</view>
+          </van-image>
+        </view>
+        <view class="item-info">
+          <text class="item-title">{{item.name}}</text>
+          <view class="item-meta">
+            <text class="item-class">{{item.class}}</text>
+            <text class="item-price">¥{{item.price}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 无结果 (使用Vant Empty组件) -->
+  <view class="empty-wrap" wx:if="{{keyword && results.length === 0 && searched}}">
+    <van-empty description="未找到相关商标">
+      <view class="empty-action">
+        <text class="empty-tip">试试搜索其他关键词</text>
+        <van-button type="primary" size="small" bind:click="clearKeyword">重新搜索</van-button>
+      </view>
+    </van-empty>
+  </view>
+
+</view>
+
+<!-- Toast组件 -->
+<van-toast id="van-toast" />

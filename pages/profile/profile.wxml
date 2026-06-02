@@ -1,0 +1,65 @@
+<view class="page {{isRTL ? 'rtl' : ''}}">
+  <!-- 用户头部 -->
+  <view class="profile-header">
+    <view class="avatar-wrap">
+      <van-image
+        src="{{userInfo.avatarUrl || ''}}"
+        width="120rpx"
+        height="120rpx"
+        round
+        fit="cover"
+        use-loading-slot
+      >
+        <van-loading slot="loading" type="spinner" size="16" />
+        <van-icon slot="error" name="user-o" size="60rpx" color="#8a8f98" />
+      </van-image>
+    </view>
+    <view class="nickname">{{userInfo.nickName || i18n.notLogin}}</view>
+    <view class="user-id" wx:if="{{userInfo.id}}">ID: {{userInfo.id}}</view>
+  </view>
+
+  <!-- 数据统计 -->
+  <view class="stats-row">
+    <view class="stat-item" bindtap="goMyPosts">
+      <view class="stat-num">{{stats.publishCount || 0}}</view>
+      <view class="stat-label">{{i18n.publishCount}}</view>
+    </view>
+    <view class="stat-item" bindtap="goFavorites">
+      <view class="stat-num">{{stats.favoriteCount || 0}}</view>
+      <view class="stat-label">{{i18n.favoriteCount}}</view>
+    </view>
+    <view class="stat-item">
+      <view class="stat-num">{{stats.viewCount || 0}}</view>
+      <view class="stat-label">{{i18n.viewCount}}</view>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-section">
+    <van-cell-group>
+      <van-cell title="{{i18n.myPublish}}" icon="orders-o" is-link bind:click="goMyPosts" />
+      <van-cell title="{{i18n.myFavorite}}" icon="star-o" is-link bind:click="goFavorites" />
+      <van-cell title="{{i18n.browseHistory}}" icon="clock-o" is-link bind:click="goBrowseHistory" />
+      <van-cell title="{{i18n.publishTrademark}}" icon="plus" is-link bind:click="goPublish" />
+    </van-cell-group>
+  </view>
+
+  <view class="menu-section">
+    <van-cell-group>
+      <van-cell title="{{i18n.languageSwitch}}" icon="exchange" is-link bind:click="showLanguageSwitch" value="{{currentLanguageName === '中文' ? 'ئۇ/中' : '中/ئۇ'}}" />
+      <van-cell title="{{i18n.aboutUs}}" icon="info-o" is-link bind:click="showAbout" />
+      <van-cell title="{{i18n.contactService}}" icon="service-o" is-link bind:click="contactService" />
+      <van-cell title="{{i18n.usageInstructions}}" icon="description" is-link bind:click="showUsageInstructions" />
+      <van-cell title="{{i18n.disclaimer}}" icon="warning-o" is-link bind:click="showDisclaimer" />
+      <van-cell title="{{i18n.privacyPolicy}}" icon="description" is-link bind:click="showPrivacy" />
+    </van-cell-group>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-wrap" wx:if="{{isLogin}}">
+    <van-button type="danger" block bind:click="logout">{{i18n.logout}}</van-button>
+  </view>
+</view>
+
+<!-- Toast组件 -->
+<van-toast id="van-toast" />

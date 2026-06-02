@@ -1,0 +1,150 @@
+# 鸿蒙平台配置
+# 支持HarmonyOS NEXT (API 12+)
+
+import hap from "@ohos/hvigor-ohos-plugin"
+import * as hapTasks from "@ohos/hvigor-ohos-plugin"
+
+export default {
+    system: hap,
+    plugins: [],
+    hap: {
+        // 应用配置
+        app: {
+            bundleName: "com.trademark.app",
+            vendor: "Trademark Platform",
+            versionCode: 1000000,
+            versionName: "1.0.0",
+            icon: "$media:app_icon",
+            label: "$string:app_name",
+            
+            // 支持的设备类型
+            apiReleaseType: "Release",
+            compatibleSdkVersion: 12,
+            targetSdkVersion: 12,
+            
+            // 多语言支持
+            locales: ["zh_CN", "ug_CN"],
+        },
+        
+        // 模块配置
+        module: {
+            name: "entry",
+            type: "entry",
+            description: "$string:module_desc",
+            mainElement: "EntryAbility",
+            deviceTypes: [
+                "default",
+                "tablet",
+                "phone"
+            ],
+            
+            // 权限配置
+            requestPermissions: [
+                {
+                    name: "ohos.permission.INTERNET",
+                    reason: "$string:permission_internet_reason",
+                    usedScene: {
+                        abilities: ["EntryAbility"],
+                        when: "inuse"
+                    }
+                },
+                {
+                    name: "ohos.permission.GET_NETWORK_INFO",
+                    reason: "$string:permission_network_reason",
+                    usedScene: {
+                        abilities: ["EntryAbility"],
+                        when: "inuse"
+                    }
+                },
+                {
+                    name: "ohos.permission.CAMERA",
+                    reason: "$string:permission_camera_reason",
+                    usedScene: {
+                        abilities: ["EntryAbility"],
+                        when: "inuse"
+                    }
+                },
+                {
+                    name: "ohos.permission.READ_MEDIA",
+                    reason: "$string:permission_media_reason",
+                    usedScene: {
+                        abilities: ["EntryAbility"],
+                        when: "inuse"
+                    }
+                },
+                {
+                    name: "ohos.permission.WRITE_MEDIA",
+                    reason: "$string:permission_media_reason",
+                    usedScene: {
+                        abilities: ["EntryAbility"],
+                        when: "inuse"
+                    }
+                },
+                {
+                    name: "ohos.permission.APPROXIMATELY_LOCATION",
+                    reason: "$string:permission_location_reason",
+                    usedScene: {
+                        abilities: ["EntryAbility"],
+                        when: "inuse"
+                    }
+                }
+            ],
+            
+            // 能力配置
+            abilities: [
+                {
+                    name: "EntryAbility",
+                    srcEntry: "./ets/entryability/EntryAbility.ts",
+                    description: "$string:EntryAbility_desc",
+                    icon: "$media:icon",
+                    label: "$string:EntryAbility_label",
+                    startWindowIcon: "$media:startIcon",
+                    startWindowBackground: "$color:start_window_background",
+                    exported: true,
+                    skills: [
+                        {
+                            entities: ["entity.system.home"],
+                            actions: ["action.system.home"]
+                        }
+                    ]
+                }
+            ],
+            
+            // 扩展能力
+            extensionAbilities: [],
+            
+            // 元数据
+            metadata: []
+        }
+    },
+    
+    // 构建配置
+    build: {
+        // 构建类型
+        buildMode: "release",
+        
+        // 签名配置
+        signingConfigs: [
+            {
+                name: "default",
+                material: {
+                    certpath: "certs/trademark.cer",
+                    storePassword: "your_store_password",
+                    keyAlias: "trademark",
+                    keyPassword: "your_key_password",
+                    profile: "certs/trademark.p7b",
+                    signAlg: "SHA256withECDSA",
+                    verify: true,
+                    storeFile: "certs/trademark.p12"
+                }
+            }
+        ],
+        
+        // 编译配置
+        compileOptions: {
+            armeabi: true,
+            arm64: true,
+            x86_64: true
+        }
+    }
+}

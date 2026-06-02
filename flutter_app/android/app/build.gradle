@@ -1,0 +1,110 @@
+/// Android配置文件
+/// 支持Android 5.0+ (API 21+)
+
+apply plugin: 'com.android.application'
+apply plugin: 'kotlin-android'
+apply from: "$flutterRoot/packages/flutter_tools/gradle/flutter.gradle"
+
+android {
+    compileSdkVersion 34
+    ndkVersion flutter.ndkVersion
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    kotlinOptions {
+        jvmTarget = '1.8'
+    }
+
+    sourceSets {
+        main.java.srcDirs += 'src/main/kotlin'
+    }
+
+    defaultConfig {
+        applicationId "com.trademark.app"
+        minSdkVersion 21
+        targetSdkVersion 34
+        versionCode 1
+        versionName "1.0.0"
+        
+        // 支持多种CPU架构
+        ndk {
+            abiFilters 'armeabi-v7a', 'arm64-v8a', 'x86_64'
+        }
+        
+        // 多语言支持
+        resConfigs "zh", "ug"
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        
+        debug {
+            signingConfig signingConfigs.debug
+            minifyEnabled false
+        }
+    }
+
+    // 签名配置
+    signingConfigs {
+        release {
+            keyAlias 'trademark'
+            keyPassword 'your_key_password'
+            storeFile file('trademark.keystore')
+            storePassword 'your_store_password'
+        }
+        
+        debug {
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+            storeFile file('debug.keystore')
+            storePassword 'android'
+        }
+    }
+
+    // 应用名称配置
+    productFlavors {
+        // 中文版
+        zh {
+            resValue "string", "app_name", "商标交易平台"
+            applicationIdSuffix ".zh"
+        }
+        
+        // 维吾尔语版
+        ug {
+            resValue "string", "app_name", "تاۋار ماركىسى سودا سۇپىسى"
+            applicationIdSuffix ".ug"
+        }
+    }
+}
+
+flutter {
+    source '../..'
+}
+
+dependencies {
+    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
+    
+    // AndroidX核心库
+    implementation 'androidx.core:core-ktx:1.12.0'
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    
+    // Material Design
+    implementation 'com.google.android.material:material:1.10.0'
+    
+    // 网络请求
+    implementation 'com.squareup.okhttp3:okhttp:4.11.0'
+    
+    // 图片加载
+    implementation 'com.github.bumptech.glide:glide:4.16.0'
+    
+    // JSON解析
+    implementation 'com.google.code.gson:gson:2.10.1'
+}

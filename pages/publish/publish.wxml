@@ -1,0 +1,285 @@
+<!--pages/publish/publish.wxml - 现代化发布页-->
+<view class="page {{isRTL ? 'rtl' : ''}}">
+
+  <!-- 页面标题区 -->
+  <view class="page-header">
+    <view class="header-bg"></view>
+    <view class="header-content">
+      <text class="header-title">{{i18n.title}}</text>
+      <text class="header-sub">{{i18n.subtitle}}</text>
+    </view>
+  </view>
+
+  <!-- 表单区域 -->
+  <view class="form-body">
+
+    <!-- 图片上传区 -->
+    <view class="form-card">
+      <view class="card-header">
+        <text class="card-icon">📷</text>
+        <text class="card-title">{{i18n.trademarkImage}}</text>
+        <text class="card-hint">（{{i18n.maxImages}}）</text>
+      </view>
+
+      <view class="upload-grid">
+        <view class="upload-item" wx:for="{{imageList}}" wx:key="index">
+          <image class="upload-img" src="{{item}}" mode="aspectFill"/>
+          <view class="upload-delete" catchtap="deleteImage" data-index="{{index}}">
+            <text class="delete-icon">✕</text>
+          </view>
+          <view class="upload-badge">{{i18n.imageOrder}}</view>
+        </view>
+
+        <view class="upload-add" bindtap="chooseImage" wx:if="{{imageList.length < 5}}">
+          <text class="add-icon">＋</text>
+          <text class="add-text">{{i18n.uploadImage}}</text>
+          <text class="add-hint">{{i18n.uploadHint}}</text>
+        </view>
+      </view>
+
+      <view class="upload-tip">
+        <text class="tip-icon">💡</text>
+        <text class="tip-text">{{i18n.uploadTip}}</text>
+      </view>
+    </view>
+
+    <!-- 基本信息 -->
+    <view class="form-card">
+      <view class="card-header">
+        <text class="card-icon">📋</text>
+        <text class="card-title">{{i18n.basicInfo}}</text>
+      </view>
+
+      <view class="form-group">
+        <view class="form-label-row">
+          <text class="form-label">{{i18n.trademarkName}}</text>
+          <text class="required-star">{{i18n.required}}</text>
+        </view>
+        <view class="form-input-wrap {{focusField === 'name' ? 'input-focus' : ''}}">
+          <input class="form-input"
+                 placeholder="{{i18n.trademarkNamePlaceholder}}"
+                 placeholder-class="input-placeholder"
+                 value="{{form.name}}"
+                 data-field="name"
+                 bindinput="onInputChange"
+                 bindfocus="onFocus"
+                 bindblur="onBlur" />
+        </view>
+      </view>
+
+      <view class="form-group">
+        <view class="form-label-row">
+          <text class="form-label">{{i18n.regNo}}</text>
+          <text class="required-star">{{i18n.required}}</text>
+        </view>
+        <view class="form-input-wrap {{focusField === 'regNo' ? 'input-focus' : ''}}">
+          <input class="form-input"
+                 placeholder="{{i18n.regNoPlaceholder}}"
+                 placeholder-class="input-placeholder"
+                 value="{{form.regNo}}"
+                 data-field="regNo"
+                 bindinput="onInputChange"
+                 bindfocus="onFocus"
+                 bindblur="onBlur" />
+        </view>
+      </view>
+
+      <!-- 国际分类 - 多选 -->
+      <view class="form-group">
+        <view class="form-label-row">
+          <text class="form-label">{{i18n.internationalClass}}</text>
+          <text class="required-star">{{i18n.required}}</text>
+          <text class="multi-select-hint">{{i18n.selectMultiple}}</text>
+        </view>
+        
+        <!-- 已选择的分类标签 -->
+        <view class="selected-classes" wx:if="{{selectedClasses.length > 0}}">
+          <view class="class-tag" wx:for="{{selectedClasses}}" wx:key="value">
+            <text class="tag-text">{{item.label}}</text>
+            <text class="tag-close" catchtap="removeClass" data-value="{{item.value}}">✕</text>
+          </view>
+        </view>
+        
+        <!-- 分类选择区域 -->
+        <view class="class-selector" bindtap="toggleClassSelector">
+          <text class="selector-text {{selectedClasses.length > 0 ? '' : 'placeholder'}}">
+            {{selectedClasses.length > 0 ? i18n.selectClass : i18n.selectClassPlaceholder}}
+          </text>
+          <text class="selector-arrow">▾</text>
+        </view>
+        
+        <!-- 分类多选弹窗 -->
+        <view class="class-popup {{showClassSelector ? 'show' : ''}}">
+          <view class="popup-mask" bindtap="toggleClassSelector"></view>
+          <view class="popup-content">
+            <view class="popup-header">
+              <text class="popup-title">{{i18n.internationalClass}}</text>
+              <text class="popup-hint">{{i18n.selectMultiple}}</text>
+            </view>
+            <scroll-view class="popup-body" scroll-y>
+              <checkbox-group bindchange="onClassChange">
+                <label class="class-option" wx:for="{{classOptions}}" wx:key="value">
+                  <checkbox value="{{item.value}}" checked="{{item.checked}}" color="#FF6B35"/>
+                  <text class="option-text">{{item.label}}</text>
+                </label>
+              </checkbox-group>
+            </scroll-view>
+            <view class="popup-footer">
+              <button class="popup-btn cancel" bindtap="toggleClassSelector">{{i18n.cancel}}</button>
+              <button class="popup-btn confirm" bindtap="confirmClassSelect">{{i18n.confirm}}</button>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="form-group">
+        <view class="form-label-row">
+          <text class="form-label">{{i18n.trademarkCategory}}</text>
+        </view>
+        <view class="form-input-wrap {{focusField === 'category' ? 'input-focus' : ''}}">
+          <input class="form-input"
+                 placeholder="{{i18n.trademarkCategoryPlaceholder}}"
+                 placeholder-class="input-placeholder"
+                 value="{{form.category}}"
+                 data-field="category"
+                 bindinput="onInputChange"
+                 bindfocus="onFocus"
+                 bindblur="onBlur" />
+        </view>
+      </view>
+    </view>
+
+    <!-- 交易信息 -->
+    <view class="form-card">
+      <view class="card-header">
+        <text class="card-icon">💰</text>
+        <text class="card-title">{{i18n.transactionInfo}}</text>
+      </view>
+
+      <view class="form-group">
+        <view class="form-label-row">
+          <text class="form-label">{{i18n.intentionPrice}}</text>
+          <text class="required-star">{{i18n.required}}</text>
+        </view>
+        <view class="price-input-wrap {{focusField === 'price' ? 'input-focus' : ''}}">
+          <text class="price-symbol">¥</text>
+          <input class="price-input"
+                 type="digit"
+                 placeholder="{{i18n.intentionPricePlaceholder}}"
+                 placeholder-class="input-placeholder"
+                 value="{{form.price}}"
+                 data-field="price"
+                 bindinput="onInputChange"
+                 bindfocus="onFocus"
+                 bindblur="onBlur" />
+          <text class="price-unit">{{i18n.priceUnit}}</text>
+        </view>
+      </view>
+
+      <view class="form-group">
+        <view class="form-label-row">
+          <text class="form-label">{{i18n.description}}</text>
+          <text class="char-count">{{form.description.length || 0}}/500</text>
+        </view>
+        <view class="form-textarea-wrap {{focusField === 'description' ? 'input-focus' : ''}}">
+          <textarea class="form-textarea"
+                    placeholder="{{i18n.descriptionPlaceholder}}"
+                    placeholder-class="input-placeholder"
+                    value="{{form.description}}"
+                    data-field="description"
+                    bindinput="onInputChange"
+                    maxlength="500"
+                    bindfocus="onFocus"
+                    bindblur="onBlur" />
+        </view>
+      </view>
+    </view>
+
+    <!-- 联系方式 -->
+    <view class="form-card">
+      <view class="card-header">
+        <text class="card-icon">📞</text>
+        <text class="card-title">{{i18n.contactInfo}}</text>
+        <text class="card-hint">（{{i18n.contactHint}}）</text>
+      </view>
+
+      <view class="form-group">
+        <view class="form-label-row">
+          <text class="form-label">{{i18n.contactName}}</text>
+          <text class="required-star">{{i18n.required}}</text>
+        </view>
+        <view class="form-input-wrap {{focusField === 'contactName' ? 'input-focus' : ''}}">
+          <input class="form-input"
+                 placeholder="{{i18n.contactNamePlaceholder}}"
+                 placeholder-class="input-placeholder"
+                 value="{{form.contactName}}"
+                 data-field="contactName"
+                 bindinput="onInputChange"
+                 bindfocus="onFocus"
+                 bindblur="onBlur" />
+        </view>
+      </view>
+
+      <view class="form-group">
+        <view class="form-label-row">
+          <text class="form-label">{{i18n.contactPhone}}</text>
+          <text class="required-star">{{i18n.required}}</text>
+        </view>
+        <view class="form-input-wrap {{focusField === 'contactPhone' ? 'input-focus' : ''}}">
+          <input class="form-input"
+                 type="number"
+                 placeholder="{{i18n.contactPhonePlaceholder}}"
+                 placeholder-class="input-placeholder"
+                 value="{{form.contactPhone}}"
+                 data-field="contactPhone"
+                 bindinput="onInputChange"
+                 bindfocus="onFocus"
+                 bindblur="onBlur" />
+        </view>
+      </view>
+
+      <view class="form-group">
+        <view class="form-label-row">
+          <text class="form-label">{{i18n.contactWechat}}</text>
+          <text class="optional-tag">{{i18n.optional}}</text>
+        </view>
+        <view class="form-input-wrap {{focusField === 'contactWechat' ? 'input-focus' : ''}}">
+          <input class="form-input"
+                 placeholder="{{i18n.contactWechatPlaceholder}}"
+                 placeholder-class="input-placeholder"
+                 value="{{form.contactWechat}}"
+                 data-field="contactWechat"
+                 bindinput="onInputChange"
+                 bindfocus="onFocus"
+                 bindblur="onBlur" />
+        </view>
+      </view>
+    </view>
+
+    <!-- 协议 -->
+    <view class="agreement-card">
+      <view class="agreement-check" bindtap="toggleAgreement">
+        <view class="check-box {{agreed ? 'check-active' : ''}}">
+          <text class="check-icon" wx:if="{{agreed}}">✓</text>
+        </view>
+        <text class="agreement-text">{{i18n.agreement}}</text>
+      </view>
+    </view>
+
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="submit-bar">
+    <button class="submit-btn {{!agreed ? 'btn-disabled' : ''}}"
+            bindtap="submitPublish"
+            disabled="{{!agreed}}"
+            hover-class="submit-hover">
+      <text class="submit-icon">🚀</text>
+      <text>{{i18n.submit}}</text>
+    </button>
+    <view class="submit-hint">
+      <text>{{i18n.submitHint}}</text>
+    </view>
+  </view>
+
+</view>

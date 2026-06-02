@@ -1,0 +1,46 @@
+.tab-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100rpx;
+  background: #FFFFFF;
+  display: flex;
+  padding-bottom: env(safe-area-inset-bottom);
+  box-shadow: 0 -2rpx 8rpx rgba(0, 0, 0, 0.05);
+  z-index: 9999;
+}
+
+.tab-bar.rtl {
+  direction: rtl;
+}
+
+.tab-bar-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10rpx 0;
+}
+
+.tab-icon {
+  width: 48rpx;
+  height: 48rpx;
+  margin-bottom: 4rpx;
+}
+
+.tab-text {
+  font-size: 22rpx;
+  font-weight: 500;
+}
+
+/* RTL模式下图标和文本对齐 */
+.tab-bar.rtl .tab-bar-item {
+  direction: rtl;
+}
+
+.tab-bar.rtl .tab-text {
+  direction: rtl;
+  text-align: center;
+}

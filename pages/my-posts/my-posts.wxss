@@ -1,0 +1,200 @@
+/* pages/my-posts/my-posts.wxss - 温柔的商务蓝色主题 */
+
+.page {
+  background: #F3F4F6;
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+  font-family: 'UKIJ Ekran', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+/* RTL支持 - 维吾尔语 */
+.page.rtl {
+  direction: rtl;
+  text-align: right;
+}
+
+.page.rtl .card-actions {
+  flex-direction: row-reverse;
+}
+
+/* 选项卡 */
+.tab-bar {
+  background: #FFFFFF;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* 商标列表 */
+.trademark-list {
+  padding: 24rpx 32rpx;
+}
+
+.trademark-card {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  overflow: hidden;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(74, 144, 226, 0.08);
+  transition: all 0.3s ease;
+}
+
+.trademark-card:active {
+  transform: scale(0.98);
+  box-shadow: 0 4rpx 16rpx rgba(74, 144, 226, 0.15);
+}
+
+.card-image-wrap {
+  position: relative;
+  width: 100%;
+  height: 320rpx;
+  background: linear-gradient(135deg, #F8FAFC 0%, #E2E8F0 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.image-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: #94A3B8;
+  font-size: 28rpx;
+}
+
+.card-badge {
+  position: absolute;
+  top: 20rpx;
+  left: 20rpx;
+}
+
+.page.rtl .card-badge {
+  left: auto;
+  right: 20rpx;
+}
+
+.card-info {
+  padding: 24rpx 28rpx 28rpx;
+}
+
+.card-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1E293B;
+  margin-bottom: 12rpx;
+  line-height: 1.4;
+}
+
+.card-regno {
+  font-size: 24rpx;
+  color: #64748B;
+  margin-bottom: 20rpx;
+}
+
+.card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-price {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #4A90E2;
+}
+
+.card-actions {
+  display: flex;
+  gap: 16rpx;
+}
+
+.action-btn {
+  min-width: 120rpx !important;
+  font-size: 24rpx !important;
+}
+
+/* 加载状态 */
+.loading-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80rpx 0;
+}
+
+.loading-text {
+  margin-top: 20rpx;
+  font-size: 28rpx;
+  color: #64748B;
+}
+
+/* 空状态 */
+.empty-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120rpx 0;
+}
+
+.empty-btn {
+  margin-top: 40rpx;
+  min-width: 240rpx;
+  background: linear-gradient(135deg, #4A90E2 0%, #357ABD 100%) !important;
+  border: none !important;
+}
+
+/* Vant Tabs 样式覆盖 */
+:host van-tabs {
+  --tabs-nav-background: #FFFFFF;
+  --tabs-bottom-bar-color: #4A90E2;
+}
+
+:host van-tab {
+  --tab-active-text-color: #4A90E2;
+  --tab-text-color: #6B7280;
+}
+
+/* Vant Tag 样式覆盖 */
+:host van-tag {
+  --tag-success-color: #10B981;
+  --tag-warning-color: #F59E0B;
+  --tag-danger-color: #EF4444;
+}
+
+/* Vant Button 样式覆盖 */
+:host van-button {
+  --button-primary-background-color: #4A90E2;
+  --button-primary-border-color: #4A90E2;
+  --button-primary-active-color: #357ABD;
+}
+
+/* 动画 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.trademark-card {
+  animation: fadeIn 0.3s ease;
+}
+
+/* 响应式调整 */
+@media screen and (min-width: 750rpx) {
+  .trademark-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24rpx;
+  }
+  
+  .trademark-card {
+    width: calc(50% - 12rpx);
+  }
+}

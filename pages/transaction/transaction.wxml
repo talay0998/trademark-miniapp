@@ -1,0 +1,136 @@
+<view class="page {{isRTL ? 'rtl' : ''}}">
+  <!-- 交易信息 -->
+  <view class="transaction-card">
+    <view class="card-header">
+      <text class="card-title">{{i18n.transactionInfo}}</text>
+    </view>
+    
+    <view class="trademark-info">
+      <van-image
+        src="{{transaction.trademark.image}}"
+        width="160rpx"
+        height="160rpx"
+        fit="contain"
+        use-loading-slot
+        use-error-slot
+      >
+        <van-loading slot="loading" type="spinner" size="16" />
+        <van-icon slot="error" name="photo-o" size="48rpx" color="#c5c9d2" />
+      </van-image>
+      
+      <view class="info-right">
+        <text class="trademark-name">{{transaction.trademark.name}}</text>
+        <text class="trademark-reg">{{transaction.trademark.regNo}}</text>
+        <text class="trademark-price">¥{{transaction.price}}</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 交易状态 -->
+  <view class="status-card">
+    <view class="status-header">
+      <text class="status-title">{{i18n.transactionStatus}}</text>
+      <van-tag type="{{statusType}}" size="large">{{statusText}}</van-tag>
+    </view>
+    
+    <!-- 状态步骤 -->
+    <view class="status-steps">
+      <view class="step {{transaction.status === 'initiated' || transaction.sellerConfirmedAt ? 'active' : ''}}">
+        <view class="step-icon">
+          <van-icon name="circle" size="32rpx" />
+        </view>
+        <text class="step-text">{{i18n.initiated}}</text>
+      </view>
+      
+      <view class="step-line {{transaction.sellerConfirmedAt ? 'active' : ''}}"></view>
+      
+      <view class="step {{transaction.sellerConfirmedAt ? 'active' : ''}}">
+        <view class="step-icon">
+          <van-icon name="{{transaction.sellerConfirmedAt ? 'checked' : 'circle'}}" size="32rpx" />
+        </view>
+        <text class="step-text">{{i18n.sellerConfirmed}}</text>
+        <text class="step-time" wx:if="{{transaction.sellerConfirmedAt}}">{{transaction.sellerConfirmedAt}}</text>
+      </view>
+      
+      <view class="step-line {{transaction.buyerConfirmedAt ? 'active' : ''}}"></view>
+      
+      <view class="step {{transaction.buyerConfirmedAt ? 'active' : ''}}">
+        <view class="step-icon">
+          <van-icon name="{{transaction.buyerConfirmedAt ? 'checked' : 'circle'}}" size="32rpx" />
+        </view>
+        <text class="step-text">{{i18n.buyerConfirmed}}</text>
+        <text class="step-time" wx:if="{{transaction.buyerConfirmedAt}}">{{transaction.buyerConfirmedAt}}</text>
+      </view>
+      
+      <view class="step-line {{transaction.status === 'completed' ? 'active' : ''}}"></view>
+      
+      <view class="step {{transaction.status === 'completed' ? 'active' : ''}}">
+        <view class="step-icon">
+          <van-icon name="{{transaction.status === 'completed' ? 'checked' : 'circle'}}" size="32rpx" />
+        </view>
+        <text class="step-text">{{i18n.completed}}</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 双方信息 -->
+  <view class="parties-card">
+    <view class="party-item">
+      <view class="party-label">{{i18n.seller}}</view>
+      <view class="party-info">
+        <van-image
+          src="{{transaction.seller.avatarUrl}}"
+          width="64rpx"
+          height="64rpx"
+          round
+          fit="cover"
+        />
+        <text class="party-name">{{transaction.seller.nickName}}</text>
+      </view>
+    </view>
+    
+    <view class="party-item">
+      <view class="party-label">{{i18n.buyer}}</view>
+      <view class="party-info">
+        <van-image
+          src="{{transaction.buyer.avatarUrl}}"
+          width="64rpx"
+          height="64rpx"
+          round
+          fit="cover"
+        />
+        <text class="party-name">{{transaction.buyer.nickName}}</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 操作按钮 -->
+  <view class="action-bar" wx:if="{{canConfirm || canCancel}}">
+    <van-button
+      wx:if="{{canCancel}}"
+      type="default"
+      block
+      bind:click="cancelTransaction"
+    >
+      {{i18n.cancelTransaction}}
+    </van-button>
+    
+    <van-button
+      wx:if="{{canConfirm}}"
+      type="primary"
+      block
+      bind:click="confirmTransaction"
+    >
+      {{confirmButtonText}}
+    </van-button>
+  </view>
+  
+  <!-- AI助手 -->
+  <view class="ai-assistant" bindtap="openAIChat">
+    <van-icon name="chat-o" size="48rpx" color="#4A90E2" />
+    <text class="ai-text">{{i18n.aiAssistant}}</text>
+  </view>
+</view>
+
+<!-- Toast组件 -->
+<van-toast id="van-toast" />

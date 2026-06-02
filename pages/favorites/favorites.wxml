@@ -1,0 +1,54 @@
+<view class="page {{isRTL ? 'rtl' : ''}}">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">{{i18n.myFavorite}}</text>
+  </view>
+
+  <!-- 商标列表 -->
+  <view class="trademark-list" wx:if="{{favoriteList.length > 0}}">
+    <view class="trademark-item"
+          wx:for="{{favoriteList}}" wx:key="id"
+          bindtap="goDetail" data-id="{{item.id}}">
+      <view class="item-image">
+        <van-image
+          src="{{item.image}}"
+          width="160rpx"
+          height="160rpx"
+          fit="contain"
+          use-loading-slot
+          use-error-slot
+        >
+          <van-loading slot="loading" type="spinner" size="16" />
+          <van-icon slot="error" name="photo-o" size="48rpx" color="#c5c9d2" />
+        </van-image>
+      </view>
+      <view class="item-info">
+        <text class="item-name">{{item.name}}</text>
+        <text class="item-class">{{item.class}}</text>
+        <view class="item-bottom">
+          <text class="item-price">¥{{item.price}}</text>
+          <van-tag type="{{item.status === 'active' ? 'success' : 'warning'}}" size="small">
+            {{item.status === 'active' ? i18n.statusActive : i18n.statusPending}}
+          </van-tag>
+        </view>
+      </view>
+      <view class="item-unfavorite" catchtap="unfavorite" data-id="{{item.id}}">
+        <van-icon name="star" size="40rpx" color="#ff9800" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{favoriteList.length === 0 && !loading}}">
+    <van-empty description="{{i18n.noData}}" />
+    <van-button type="primary" size="small" bind:click="goHome">{{i18n.goBrowse}}</van-button>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading-wrap" wx:if="{{loading}}">
+    <van-loading type="spinner" size="20px" color="#4A90E2" />
+  </view>
+</view>
+
+<!-- Toast组件 -->
+<van-toast id="van-toast" />
